@@ -411,11 +411,24 @@ try {
 async function requestGeminiInteraction(inputMessage, base64Image = null) {
   const lower = (inputMessage || '').toLowerCase().trim();
   if (lower.startsWith('play') || lower.startsWith('watch') || lower.startsWith('show me')) {
+   if (
+  lower === 'play songs' ||
+  lower === 'play song' ||
+  lower === 'open simpmusic'
+) {
+  openSimpMusic();
+  return 'Opening SimpMusic, Sir.';
+   }
     if (typeof routeMediaIntent === 'function') {
       routeMediaIntent(inputMessage);
       return 'Opening media player, Sir.';
     }
   }
+  
+function openSimpMusic() {
+    window.location.href =
+      "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.maxrave.simpmusic;end";
+}
 
   if (typeof handleTools === 'function') {
     const toolResult = await handleTools(inputMessage);
